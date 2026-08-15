@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>texreader — hear your LaTeX</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>tex<span>reader</span></h1>
+    <p class="tagline">Paste LaTeX or drop a <code>.tex</code> file, and hear it read aloud &mdash; with the maths spoken the way a person would say it.</p>
+  </header>
+
+  <main>
+    <section class="pane" id="input-pane">
+      <div class="pane-head">
+        <h2>Source</h2>
+        <div class="pane-actions">
+          <button type="button" id="sample-btn" class="link-btn">Load sample</button>
+          <button type="button" id="clear-btn" class="link-btn">Clear</button>
+        </div>
+      </div>
+
+      <div id="drop-zone">
+        <textarea id="source" spellcheck="false" placeholder="\section{Introduction}
+
+Let $f:\mathbb{R} \to \mathbb{R}$ be continuous. Then
+\[
+  \int_a^b f(x)\, dx = F(b) - F(a).
+\]"></textarea>
+        <div id="drop-hint"><span>Drop your <code>.tex</code> file to load it</span></div>
+      </div>
+
+      <div class="pane-foot">
+        <label class="file-btn">
+          Choose .tex file
+          <input type="file" id="file-input" accept=".tex,.txt,text/plain">
+        </label>
+        <button type="button" id="read-btn" class="primary">Read it</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="pane" id="output-pane">
+      <div class="pane-head">
+        <h2>Spoken text</h2>
+        <span id="seg-count"></span>
+      </div>
+
+      <div id="controls" hidden>
+        <div class="transport">
+          <button type="button" id="play-btn" class="primary">▶ Play</button>
+          <button type="button" id="pause-btn" disabled>❚❚ Pause</button>
+          <button type="button" id="stop-btn" disabled>■ Stop</button>
+        </div>
+        <div class="tuning">
+          <label>Voice
+            <select id="voice-select"></select>
+          </label>
+          <label>Speed <output id="rate-out">1.0×</output>
+            <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+          </label>
+        </div>
+      </div>
+
+      <div id="segments" tabindex="0">
+        <p class="empty">Your spoken text will appear here, one sentence at a time. Press <strong>Read it</strong> to parse and start reading; the sentence being spoken highlights as it goes, and you can click any sentence to jump straight to it.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

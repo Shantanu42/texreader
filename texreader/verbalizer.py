@@ -3,6 +3,7 @@
 from pylatexenc.latexwalker import (
     LatexCharsNode, LatexMacroNode, LatexGroupNode,
     LatexMathNode, LatexEnvironmentNode, LatexCommentNode,
+    LatexSpecialsNode,
 )
 
 # ── Symbol tables ────────────────────────────────────────────────────────────
@@ -574,7 +575,12 @@ def _split_rows(nodes):
 def _split_cols(nodes):
     groups, cur = [], []
     for n in (nodes or []):
-        if isinstance(n, LatexCharsNode) and '&' in n.chars:
+        # pylatexenc emits '&' as a specials node, not as chars, so this is
+        # the case that actually fires for matrices and cases blocks.
+        if isinstance(n, LatexSpecialsNode) and n.specials_chars.strip() == '&':
+            groups.append(cur)
+            cur = []
+        elif isinstance(n, LatexCharsNode) and '&' in n.chars:
             parts = n.chars.split('&')
             cur.append(_make_chars(parts[0]))
             groups.append(cur)

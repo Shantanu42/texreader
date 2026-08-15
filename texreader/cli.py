@@ -3,8 +3,8 @@
 
 import argparse
 import sys
-from parser import parse_tex
-from tts import speak
+from .tex_parser import parse_tex
+from .tts import speak
 
 
 def main():

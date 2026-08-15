@@ -1,2 +1,11 @@
-pylatexenc>=2.10
-pyttsx3>=2.90
+# Core parsing. pylatexenc 3.x changes the node API this code relies on
+# (nodeargd.argnlist, LatexCharsNode construction), so stay on 2.x.
+pylatexenc>=2.10,<3
+
+# Web app
+fastapi>=0.110
+uvicorn[standard]>=0.27
+
+# Optional, CLI only: the pyttsx3 backend for `python -m texreader`.
+# The web app never synthesizes audio, so it does not need this.
+# pyttsx3>=2.90
